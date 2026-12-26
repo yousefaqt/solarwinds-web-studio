@@ -1,6 +1,6 @@
 # SolarWinds Web Studio · ويب استديو SolarWinds
 
-Unofficial Arabic and English studio for designing SolarWinds dashboards and widgets and writing SWQL, in the browser.
+An Arabic and English studio for designing SolarWinds dashboards and widgets and writing SWQL, in the browser.
 
 **[Open it online · افتحه الآن](https://yousefaqt.github.io/solarwinds-web-studio/)** · **[Download for offline use · حمّله محليًا](https://github.com/yousefaqt/solarwinds-web-studio/releases/latest)** · [العربية](#العربية) · [English](#english)
 
