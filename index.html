@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Unofficial Arabic and English studio for SolarWinds dashboards, widgets and SWQL.">
+<title>ويب استديو SolarWinds</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--st4:light-dark(#8a5a2b,#c79a63);--st10:light-dark(#1597b5,#4cc7e0);--st12:light-dark(#46525b,#c6d2d8);--st14:light-dark(#7a0f3c,#c58cff);--sea:light-dark(#bfe3ee,#143341);--bg:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#fff,#142833);--ink:light-dark(#13242e,#eaf3f5);--mute:light-dark(#4d626d,#a3b8c1);--line:light-dark(#d5dcd6,#2b4450);--route:light-dark(#8a6508,#e8c15a);--gold:light-dark(#d9ae38,#e8c15a);--on:#241a02;--good:light-dark(#008a17,#0aac23);--warn:light-dark(#f2a600,#e0a01a);--bad:light-dark(#d3363a,#eb6263);--off:light-dark(#7a8b94,#8399a3);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--mono:'Overpass Mono',ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Readex Pro',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.2}h2{font-size:20px;line-height:1.3}h3{font-size:16px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button,.file{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;font-size:15px}
+button:hover,.file:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}button.go{background:var(--gold);border-color:var(--gold);color:var(--on);font-weight:500}
+input:not([type=checkbox],[type=file]),select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.w{padding-inline:max(3vw,16px)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mute{color:var(--mute);font-size:14px}.ltr{direction:ltr;text-align:left}
+.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid var(--route);outline-offset:2px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}label.f>*{color:var(--ink)}
+pre,.scroll{overflow-x:auto}code,.mono{font-family:var(--mono)}[hidden]{display:none!important}
+#toast{position:fixed;inset-block-end:20px;inset-inline:16px;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:8px;z-index:50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="glass.css">
+</head>
+<body>
+<style>
+header{background:var(--sea);padding-block:18px 0}
+header .top{justify-content:space-between;gap:12px 16px}header .top .row{flex:0 1 520px;flex-wrap:nowrap}header button{flex:none;padding-inline:12px}#name{flex:1;background:transparent;border-color:light-dark(#8cbccb,#31586a)}
+nav{display:flex;gap:4px;margin-top:14px;overflow-x:auto}nav a{flex:none;padding:10px 18px;border-radius:8px 8px 0 0;color:var(--ink);text-decoration:none}nav a[aria-current]{background:var(--bg);font-weight:700}
+</style>
+<header class="w">
+  <div class="row top"><h1>ويب استديو SolarWinds</h1>
+    <div class="row"><div class="nmw"><label class="nm" data-h="ui:name"><span>اسم اللوحة</span><input id="name" placeholder="اكتب اسمًا"></label><button id="b-bs" popovertarget="bmn" aria-haspopup="true" aria-expanded="false" aria-label="كل اللوحات" data-h="ui:blist"><b id="bs-n" data-u>1</b><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><button id="undo">تراجع</button><button id="redo">إعادة</button><button id="lang" lang="en" data-u>English</button><button id="b-about" data-h="about" aria-haspopup="true">حول</button><button id="b-in" data-h="ui:in">استيراد</button><button id="b-out" data-h="ui:out" class="go">تصدير</button></div></div>
+  <nav aria-label="الأقسام"><a href="#board">اللوحة</a><a href="#swql">محرر SWQL</a><a href="#library">المكتبة</a><a href="#export">التصدير والربط</a></nav>
+</header>
+<main>
+<style>
+section{padding-block:18px 48px}
+#vb{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}#vb.solo{grid-template-columns:minmax(0,1fr)}
+.bar{justify-content:space-between;margin-bottom:12px}
+#grid{position:relative;direction:ltr;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(var(--line) 1px,transparent 1px);background-size:calc((100% - 1px)/12) 48px;border-radius:8px;min-height:480px}
+.wd{position:absolute;padding:5px;touch-action:auto}.wd>article{height:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+.wd.sel>article{border-color:var(--route);box-shadow:0 0 0 1px var(--route)}.wd.drag{z-index:5;opacity:.85}
+.wd .hd{direction:rtl;padding:9px 12px 4px;cursor:grab;touch-action:none;display:flex;gap:8px;align-items:baseline;justify-content:space-between}.wd .hd h3{font-weight:500;font-size:15px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wd .src{flex:none;font-size:13px;color:var(--good)}
+.wd .bd{flex:1;min-height:0;padding:4px 12px 10px;overflow:auto;direction:ltr}
+.rs{position:absolute;right:5px;bottom:5px;width:28px;height:28px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 62%,var(--off) 62%,var(--off) 70%,transparent 70%,transparent 78%,var(--off) 78%,var(--off) 86%,transparent 86%)}
+#ins{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ins pre{margin:0;padding:10px;background:var(--bg);border-radius:8px;font:13px/1.5 var(--mono);max-height:150px;overflow:auto}
+.chk{display:flex;gap:8px;align-items:center;min-height:36px;font-size:15px}.chk input{width:20px;height:20px;accent-color:var(--route)}
+body.show header,body.show #bts,body.show .bar,body.show #ins{display:none!important}body.show #vb{grid-template-columns:minmax(0,1fr)}body.show .rs{display:none}body.show #grid{background-image:none}body.show .wd.sel>article{border-color:var(--line);box-shadow:none}#unshow{position:fixed;inset-block-end:16px;inset-inline-start:16px;z-index:20;display:none}body.show #unshow{display:inline-flex}
+/* charts */
+.kpi{height:100%;border-radius:6px;display:grid;place-content:center;text-align:center;color:#fff;padding:8px}.kpi b{font-size:clamp(30px,5vw,52px);line-height:1.05;font-weight:700}.kpi span{font-size:15px;direction:rtl}
+.prop{display:flex;gap:16px;align-items:center;justify-content:center;height:100%}.prop svg{height:min(100%,190px);flex:0 1 190px}.lg{display:grid;gap:3px;font-size:14px;flex:none;max-width:60%}.lg div{display:flex;gap:8px;align-items:center}.lg b{margin-left:auto;padding-left:14px}.dot{flex:none;width:11px;height:11px;border-radius:50%;display:inline-block}
+.hb{display:grid;gap:7px;align-content:center;min-height:100%;font-size:14px}.hb>div{display:grid;grid-template-columns:minmax(70px,34%) 1fr 58px;gap:8px;align-items:center}.hb span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb i{display:block;height:14px;border-radius:0 4px 4px 0;min-width:2px}
+.vb{display:flex;gap:10px;height:100%;min-height:110px;align-items:stretch;font-size:13px;text-align:center}.vb>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;max-width:90px;margin:auto 0 0;height:100%}.vb i{display:block;width:min(30px,70%);margin:2px auto 4px;border-radius:4px 4px 0 0;min-height:2px}
+.tb{border-collapse:collapse;width:100%;font-size:14px}.tb th,.tb td{padding:6px 10px 6px 0;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.tb th{position:sticky;top:-4px;background:var(--panel);color:var(--mute);font-weight:500}.tb .n{text-align:right;font-variant-numeric:tabular-nums}
+.ln{position:relative;height:100%;min-height:110px;display:flex;flex-direction:column}.ln svg{flex:1;width:100%;min-height:80px;display:block}.ln .k{display:flex;gap:14px;font-size:13px;flex-wrap:wrap}.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:6px;white-space:nowrap;top:4px}
+.er{direction:rtl;font-size:14px;color:var(--mute);display:grid;place-content:center;height:100%;text-align:center}
+@media(max-width:980px){#vb{grid-template-columns:minmax(0,1fr)}#ins{position:static;max-height:none}}
+@media(max-width:600px){#grid{background:none;min-height:0}.wd{position:relative!important;left:0!important;top:0!important;width:100%!important;padding:5px 0}.rs{display:none}.wd .hd{touch-action:auto;cursor:pointer}}
+</style>
+<section id="v-board" class="w"><h2 class="vh">اللوحة</h2>
+  <div id="bts" role="tablist" aria-label="اللوحات المفتوحة"></div>
+  <div class="row bar"><div class="row"><button data-add="kpi" data-h="ui:kpi">＋ رقم KPI</button><button data-add="prop" data-h="ui:prop">＋ نسبي</button><button data-add="table" data-h="ui:table">＋ جدول</button><button data-add="line" data-h="ui:line">＋ خط زمني</button><select id="btime" aria-label="فترة اللوحة" data-h="ui:btime" style="width:auto"></select><button id="pre" data-h="ui:preset" aria-haspopup="dialog"></button><button id="show" data-h="ui:show">عرض كامل</button></div>
+    <p class="mute" id="srcnote">المعاينة على بيانات تجريبية</p></div>
+  <div id="vb"><div id="grid"></div><div id="isz" role="separator" tabindex="0" aria-orientation="vertical" aria-label="عرض لوحة الخصائص" aria-valuemin="280" data-h="ui:wide" hidden></div><aside id="ins" aria-label="خصائص الـ Widget"></aside></div>
+</section>
+
+<style>
+#ve{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+#tree{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:8px;max-height:78vh;overflow:auto;align-content:start}
+#tree details{border-top:1px solid var(--line)}#tree summary{padding:8px 0;cursor:pointer;direction:ltr;text-align:left;font:600 13px/1.4 var(--mono);}#tree summary small{display:block;font:13px/1.4 'Readex Pro',Tahoma,sans-serif;color:var(--mute);direction:rtl;text-align:right}
+#tree button{display:flex;justify-content:space-between;width:100%;min-height:32px;padding:3px 8px;border:0;background:none;font:14px var(--mono);direction:ltr;border-radius:4px}#tree button:hover{background:var(--bg)}#tree button small{color:var(--mute);font-size:13px}
+.ed{position:relative;border:1px solid var(--line);border-radius:8px;background:var(--panel);direction:ltr;overflow:hidden}
+.ed pre,.ed textarea{margin:0;padding:14px;font:15px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:break-word;tab-size:2;letter-spacing:0;border:0;width:100%}
+.ed pre{min-height:230px;pointer-events:none}.ed textarea{position:absolute;inset:0;height:100%;resize:none;background:transparent;color:transparent;caret-color:var(--ink);outline-offset:-3px;overflow:hidden}
+.t-kw{color:light-dark(#7d5a00,#f2cf6b);font-weight:600}.t-str{color:light-dark(#8a4513,#f0a878)}.t-num{color:light-dark(#1a62b8,#7fb9f7)}.t-com{color:var(--mute)}.t-fn{color:light-dark(#00705a,#4fd6b8)}.t-er{text-decoration:underline wavy var(--bad)}
+#sug{direction:ltr;display:flex;gap:6px;overflow-x:auto;min-height:40px;padding:4px 0}#sug button{flex:none;min-height:34px;padding:2px 10px;font:14px var(--mono)}#sug button:first-child{border-color:var(--route)}
+#lint{display:grid;gap:4px;margin:8px 0}#lint button{justify-content:flex-start;text-align:start;border:0;background:none;padding:2px 0;min-height:32px;font-size:15px}#lint .dot{border-radius:2px}
+#res{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 14px;max-height:400px;overflow:auto;direction:ltr;margin-top:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}.seg button{border:0;border-radius:0;background:none}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#ve.build{grid-template-columns:minmax(0,1fr)}#ve.build #tree{display:none}
+#tree #dest{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}#tree #dest button{grid-column:span 3;width:auto;justify-content:center;padding:4px;min-height:40px;border-radius:0;font:15px 'Readex Pro',Tahoma,sans-serif;direction:rtl}#tree #dest button[aria-pressed=true]{background:var(--ink)}#tree #dest button:nth-child(n+5){grid-column:span 4}#tree #dopt select{width:100%;min-height:40px}#will{min-height:46px;font-size:14px;line-height:1.6;padding:8px 10px;border-radius:8px;background:var(--sea);overflow-wrap:anywhere}
+#cards{display:flex;gap:0;overflow-x:auto;direction:ltr;padding:2px 2px 12px;align-items:stretch}
+.lnk{flex:none;width:196px;display:grid;align-content:center;gap:6px;padding:0 10px;position:relative}.lnk::before{content:'';position:absolute;inset-inline:0;top:50%;border-top:3px solid var(--route)}.lnk>*{position:relative}.lnk select{min-height:40px;padding:4px 8px;font-size:14px;font-family:var(--mono)}.lnk .eq{background:var(--bg);display:grid;gap:4px;border:1px solid var(--line);border-radius:8px;padding:8px}.lnk p{font-size:13px;color:var(--mute);direction:rtl;text-align:center;line-height:1.4}
+.en{flex:none;width:262px;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}.en header{background:var(--sea);padding:10px 12px;display:flex;gap:8px;align-items:center}.en header b{font:600 14px/1.3 var(--mono);flex:1;overflow-wrap:anywhere}.en header i{font:600 14px var(--mono);background:var(--ink);color:var(--bg);border-radius:4px;padding:2px 7px}.en header button{min-height:34px;padding:2px 10px;background:none;border:0}
+.en>input{border-width:0 0 1px!important;border-radius:0!important;direction:rtl}.en ul{list-style:none;margin:0;padding:4px 0;height:232px;overflow:auto}.en li label{display:flex;gap:9px;align-items:center;padding:5px 12px;font:14px var(--mono);cursor:pointer}.en li label:hover{background:var(--bg)}.en li small{margin-left:auto;color:var(--mute);font-size:13px}.en input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--route)}
+#bld{display:grid;gap:18px;margin-bottom:20px}#bld h3{margin-bottom:8px;font-weight:500}.cr,.fr{display:grid;gap:8px;align-items:center;margin-bottom:8px}.cr{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1fr) auto}.fr{grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1.4fr) 44px}.cr>b{font:600 14px var(--mono);direction:ltr;text-align:right;overflow-wrap:anywhere}.ic{display:flex;gap:4px}.ic button,.fr button{padding:0;width:44px}
+.wn{padding:10px 14px;border-radius:8px;border:1px solid var(--warn);font-size:15px}
+#saver input{width:220px}
+@media(max-width:860px){#ve{grid-template-columns:minmax(0,1fr)}#tree{max-height:300px;order:2}}
+@media(max-width:700px){.cr,.fr{grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding-bottom:10px}.cr>b{grid-column:1/-1}.lnk{width:170px;padding:0 6px}.en{width:240px}}
+</style>
+<section id="v-swql" class="w" hidden><h2 class="vh">محرر SWQL</h2>
+  <div class="row bar"><div class="seg" role="group" aria-label="طريقة العمل"><button data-m="build" data-h="ui:build">بناء مرئي</button><button data-m="write" data-h="ui:write">كتابة SWQL</button></div><p class="mute" id="mnote"></p></div>
+  <div id="ve"><aside id="tree" aria-label="كيانات SWIS"><input id="ts" type="search" placeholder="ابحث عن كيان أو خاصية"><div class="seg" id="dest" data-h="ui:tree" role="group" aria-label="أين تُكتب الخاصية"><button data-d="select" data-h="tip:dest:select:الأعمدة">الأعمدة</button><button data-d="where" data-h="tip:dest:where:شرط">شرط</button><button data-d="order" data-h="tip:dest:order:ترتيب">ترتيب</button><button data-d="group" data-h="tip:dest:group:تجميع">تجميع</button><button data-d="calc" data-h="tip:dest:calc:حساب">حساب</button><button data-d="having" data-h="tip:dest:having:شرط التجميع">شرط التجميع</button><button data-d="join" data-h="tip:dest:join:ربط">ربط</button></div><div id="dopt" hidden><select id="dwh" aria-label="نوع الشرط" data-h="ui:dopt" hidden><option value="" selected>تلقائي حسب نوع العمود</option><option value="=">يساوي</option><option value="<>">لا يساوي</option><option value=">">أكبر من</option><option value=">=">أكبر أو يساوي</option><option value="<">أصغر من</option><option value="<=">أصغر أو يساوي</option><option value="between">بين قيمتين</option><option value="starts">يبدأ بـ</option><option value="has">يحتوي على</option><option value="ends">ينتهي بـ</option><option value="nothas">لا يحتوي على</option><option value="in">أحد القيم</option><option value="notin">ليس من القيم</option><option value="lastH">خلال آخر ساعات</option><option value="lastD">خلال آخر أيام</option><option value="null">فارغ</option><option value="notnull">غير فارغ</option></select><select id="dor" aria-label="اتجاه الترتيب" data-h="ui:dopt" hidden><option value="DESC">تنازلي DESC</option><option value="ASC">تصاعدي ASC</option><option value="pre">يبدأ بكلمة أولًا</option></select><select id="dgr" aria-label="التجميع بالوقت" data-h="ui:dopt" hidden><option value="" selected>القيمة نفسها</option><option value="hour">لكل ساعة</option><option value="day">لكل يوم</option><option value="week">لكل أسبوع</option><option value="month">لكل شهر</option><option value="quarter">لكل ربع سنة</option><option value="year">لكل سنة</option></select><select id="dfn" aria-label="طريقة الحساب" data-h="ui:dopt" hidden><option value="COUNT">العدد COUNT</option><option value="DISTINCT">عدد القيم المختلفة COUNT DISTINCT</option><option value="SUM">المجموع SUM</option><option value="AVG" selected>المتوسط AVG</option><option value="RAVG">المتوسط بخانة عشرية</option><option value="MIN">الأصغر MIN</option><option value="MAX">الأكبر MAX</option><option value="CIF">عدد ما يحقق شرطًا</option><option value="PIF">نسبة ما يحقق شرطًا</option><option value="LIST">جمع النصوص STRING_AGG</option></select><select id="dhv" aria-label="مقارنة ناتج الحساب" data-h="ui:dopt" hidden><option value=">">أكبر من</option><option value=">=">أكبر أو يساوي</option><option value="<">أصغر من</option><option value="<=">أصغر أو يساوي</option><option value="=">يساوي</option><option value="<>">لا يساوي</option><option value="BETWEEN">بين قيمتين</option></select><select id="djn" aria-label="نوع الربط" data-h="ui:dopt" hidden><option value="LEFT">LEFT JOIN: كل صفوف الأول</option><option value="INNER">INNER JOIN: المتطابق فقط</option><option value="RIGHT">RIGHT JOIN: كل صفوف الثاني</option><option value="FULL">FULL JOIN: كل صفوف الطرفين</option><option value="NAV">خاصية تنقل بلا JOIN</option></select></div><p id="will" aria-live="polite"></p><div id="tl"></div></aside><div id="tsz" role="separator" tabindex="0" aria-orientation="vertical" aria-label="عرض قائمة الكيانات" aria-valuemin="250" data-h="ui:twide"></div>
+  <div>
+    <div id="bld" hidden></div>
+    <div class="row bar"><div class="row"><h2 id="edt">استعلام جديد</h2></div><div class="row"><button id="qu" disabled>تراجع عن الإدراج</button><button id="fmt" data-h="ui:fmt">تنسيق</button><button id="cpq">نسخ</button><button id="new">جديد</button></div></div>
+    <div id="tb"><div class="row"><h3 data-h="ui:time">الفترة الزمنية</h3><select id="tb-c" dir="ltr" aria-label="عمود الوقت" data-h="ui:tcol"></select></div><div class="seg" id="tb-p" role="group" aria-label="الفترة"></div><div class="row" id="tb-x" hidden><label class="f">من<input id="tb-f" type="datetime-local"></label><label class="f">إلى<input id="tb-t" type="datetime-local"></label><button class="go" id="tb-go">طبّق</button><span class="mute">بتوقيت UTC</span></div></div>
+    <div class="ed"><pre id="hl" aria-hidden="true"></pre><textarea id="q" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="استعلام SWQL"></textarea></div>
+    <div id="sug"></div>
+    <div id="pvals" class="row" hidden></div><div id="lint" aria-live="polite"></div>
+    <div class="row"><button class="go" id="upd" hidden></button><span class="mute">أضف إلى اللوحة كـ</span><button data-as="kpi" data-h="ui:kpi">KPI</button><button data-as="prop" data-h="ui:prop">نسبي</button><button data-as="table" data-h="ui:table">جدول</button><button data-as="line" data-h="ui:line">خط زمني</button></div>
+    <form class="row" id="saver" style="margin-top:10px"><input id="sn" aria-label="اسم الاستعلام" placeholder="اسم الاستعلام"><button>حفظ في مكتبتي</button></form>
+    <div class="row bar" style="margin:14px 0 0"><p class="mute" id="resn"></p><button id="csv">نتائج CSV</button></div><div id="res" tabindex="0" role="region" aria-label="نتيجة الاستعلام"></div>
+  </div></div>
+</section>
+
+<style>
+#lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}
+#lib article{background:var(--panel);border:1px solid var(--line);border-radius:8px;display:grid;align-content:start;overflow:hidden}#lib h3{padding:12px 14px 4px;font-weight:500}#lib .pv{height:190px;padding:4px 14px;direction:ltr;overflow:hidden}#lib article{content-visibility:auto;contain-intrinsic-size:auto 300px}#lib .row{padding:10px 14px}
+#lib .lq{margin:0 14px 12px;border-top:1px solid var(--line);padding-top:8px;min-width:0}#lib .lq summary{cursor:pointer;padding:4px 0;color:var(--mute)}#lib .lq pre{margin:6px 0 0;max-height:170px;overflow:auto;font:12.5px/1.55 var(--mono);direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}#lib .lp{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}#lib .lp span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:13px;overflow-wrap:anywhere}#lib .lp b{font-weight:500}#lib .ld{margin:0;padding:0 14px 6px;color:var(--mute)}#lib .ct{display:flex;gap:4px;padding:2px 14px 0;flex-wrap:wrap}#lib .ct button{min-height:32px;min-width:38px;padding:4px 9px;display:grid;place-items:center}#lib .ct svg{width:18px;height:18px;display:block}#lib .ct button[aria-pressed=true]{background:var(--gold);color:var(--on)}
+#lib .ld b{color:var(--ink);font-weight:500}
+</style>
+<section id="v-library" class="w" hidden><h2 class="vh">المكتبة</h2>
+  <div class="row bar"><div class="seg" role="group" aria-label="مصدر المكتبة"><button data-src="ready" data-h="ui:ready">استعلامات جاهزة</button><button data-src="full" data-h="ui:full">كل كيان وخاصية</button><button data-src="props" data-h="ui:props">خصائص الـ Widget</button></div></div>
+  <div class="row"><input id="ls" type="search" placeholder="ابحث في الاستعلامات الجاهزة" style="max-width:340px"><select id="lg" aria-label="التصنيف" style="max-width:260px"></select><select id="le" aria-label="الكيان" style="max-width:300px" hidden></select><select id="lt" style="max-width:180px" aria-label="نوع الـ Widget"><option value="">كل الأنواع</option><option value="kpi">رقم KPI</option><option value="prop">نسبي</option><option value="table">جدول</option><option value="line">خط زمني</option><optgroup label="نوع الرسم"><option value="c:vbar">أعمدة رأسية</option><option value="c:hbar">أشرطة أفقية</option><option value="c:donut">حلقي</option><option value="c:pie">دائري</option></optgroup></select><label class="chk" data-h="ui:qs"><input type="checkbox" id="lqs"><span>أظهر الاستعلام والخصائص</span></label><p class="mute" id="ln"></p></div><p class="mute" id="lf" data-u hidden></p>
+  <div id="lib"></div>
+</section>
+
+<style>
+#v-export .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:12px;align-content:start}.card ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}.card .st{padding:10px 14px;border-radius:8px;background:var(--sea)}
+#out{margin-top:18px}#out pre{margin:0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;max-height:420px;overflow:auto;font:13px/1.55 var(--mono);direction:ltr;text-align:left}
+</style>
+<section id="v-export" class="w" hidden>
+  <div class="cols">
+    <div class="card"><h2>صدّر اللوحة إلى SolarWinds</h2>
+      <p>ملف JSON يُبنى على هيكل تصدير حقيقي من خادمك، لأن SolarWinds لا تنشر مواصفة كاملة لهذا الملف.</p>
+      <ol><li>أنشئ في الخادم لوحة Modern بسيطة فيها KPI ونسبي وجدول، واحفظها.</li><li>في SWQL Studio افتح <code>Orion.Dashboards.Instances</code> ونفّذ <code>Export</code> برقم اللوحة، ثم احفظ النص بين وسمي <code>Return</code> في ملف.</li><li>حمّل الملف هنا مرة واحدة، ثم صدّر.</li></ol>
+      <p class="st" id="tst"></p>
+      <div class="row"><label class="file">تحميل كقالب<input type="file" id="ftpl" accept=".json,.xml,.txt"></label><label class="file">فتحه للتعديل<input type="file" id="fopen" accept=".json,.xml,.txt"></label></div>
+      <label class="chk"><input type="checkbox" id="fresh" checked>لوحة جديدة بمفاتيح جديدة، دون استبدال الأصل</label>
+      <div class="row"><button class="go" data-ex="json" data-h="ui:json">لوحة JSON</button><button data-ex="imp">سكربت الاستيراد</button></div></div>
+    <div class="card"><h2>عاين ببيانات خادمك</h2>
+      <p>الصفحة لا تتصل بخادمك. السكربت ينفّذ استعلامات اللوحة عندك ويكتب النتائج في ملف تحمّله هنا، ويضيف أيضًا أسماء الكيانات والخصائص إلى الإكمال التلقائي.</p>
+      <ol><li>ثبّت الوحدة مرة واحدة: <code class="ltr">Install-Module SwisPowerShell</code></li><li>شغّل السكربت؛ سيطلب اسم الخادم وبيانات الدخول على جهازك فقط.</li><li>حمّل الملف <code>studio-data.json</code>.</li></ol>
+      <p class="st" id="dst"></p>
+      <div class="row"><button class="go" data-ex="pull" data-h="ui:pull">سكربت جلب البيانات</button><label class="file">تحميل النتائج<input type="file" id="fdat" accept=".json"></label></div>
+      <p class="mute">النتائج تبقى في هذه الصفحة المفتوحة ولا تُحفظ في المتصفح.</p></div>
+    <div class="card"><h2>احفظ العمل وانقله</h2>
+      <p>كل لوحاتك تُحفظ تلقائيًا في هذا المتصفح. ملف المشروع ينقلها إلى جهاز آخر، وملف SWQL يجمع كل الاستعلامات للّصق اليدوي.</p>
+      <div class="row"><button data-ex="proj">ملف المشروع</button><button data-ex="swql">كل استعلامات SWQL</button><label class="file">فتح مشروع<input type="file" id="fprj" accept=".json"></label></div>
+      <button id="reset">البدء بلوحة فارغة</button></div>
+  </div>
+  <div id="out" hidden><div class="row bar"><h2 id="on" class="ltr"></h2><div class="row"><button id="oc">نسخ</button><button id="od" class="go" hidden>تنزيل</button></div></div><p id="ow" class="mute"></p><pre tabindex="0"></pre></div>
+  <p class="mute" style="margin-top:22px"><span id="cst"></span><br>أداة مستقلة غير تابعة لشركة SolarWinds. المراجع: <a href="https://documentation.solarwinds.com/en/success_center/orionplatform/content/core-fusion-dashboard-import-export.htm">استيراد اللوحات وتصديرها</a>، <a href="https://solarwinds.github.io/OrionSDK/2026.2/">مخطط SWIS 2026.2</a>، <a href="https://solarwinds.github.io/OrionSDK/docs/swql-functions/">دوال SWQL</a>.</p>
+</section>
+</main>
+<div id="bmn" popover aria-label="كل اللوحات"><input id="bm-s" type="search" placeholder="ابحث عن لوحة" hidden><div id="bm-l"></div><button id="bm-u" hidden></button><div class="row"><button id="bm-n" class="go">＋ لوحة جديدة</button><button id="bm-t">من قالب</button></div></div><button id="unshow">إنهاء العرض</button><dialog id="tg" aria-label="قوالب لوحات"><div class="row bar"><div class="seg" role="group" aria-label="مصدر القوالب"><button data-tt="ready">قوالب جاهزة</button><button data-tt="any">لوحة لأي كيان</button><button data-tt="mine">قوالبي</button></div><button id="tg-x">إغلاق</button></div><div class="row"><input id="tg-s" type="search" aria-label="ابحث في القوالب"><select id="tg-m" aria-label="الوحدة" hidden></select><button id="tg-save" class="go" hidden>احفظ اللوحة الحالية</button></div><div id="tg-l"></div></dialog><dialog id="io" aria-label="الاستيراد والتصدير"><div class="row bar"><div class="seg" role="group" aria-label="العملية"><button data-io="in">استيراد</button><button data-io="out">تصدير</button></div><button id="io-x">إغلاق</button></div>
+<div id="io-in"><label id="io-d"><b>أفلت ملفًا هنا أو انقر للاختيار</b><small>لوحة مصدّرة من SolarWinds، أو مشروع أو Widget من الاستوديو، أو ملف SWQL، أو نتائج سكربت الجلب</small><input type="file" id="io-f" accept=".json,.xml,.txt,.swql,.sql"></label><label class="f">أو الصق المحتوى<textarea id="io-p" rows="4" dir="ltr" spellcheck="false"></textarea></label></div>
+<div id="io-out" hidden></div><div id="io-msg" aria-live="polite"></div></dialog>
+<template id="about"><img src="noc-medal.webp" width="312" height="620" alt="وسام NOC: صقر ذهبي داخل إطار سداسي"><div class="who"><p>إعداد وتطوير</p><h4>المهندس<br>يوسف بن عبدالله القهيدان</h4><a href="https://github.com/yousefaqt" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16"> <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/> </svg><span>github.com/yousefaqt</span></a><a href="https://www.linkedin.com/in/yaqt/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16"> <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/> </svg><span>linkedin.com/in/yaqt</span></a><p class="zip"><button type="button" data-zip><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.6 6.8 8 10.2l3.4-3.4M2.5 13.5h11"/></svg><span>تحميل الاستديو محلياً</span></button><small>يعمل على جهازك بلا إنترنت</small></p><p class="ver"><b>النسخة 1.11.0</b><span>27 ديسمبر 2026</span><a href="https://solarwinds.github.io/OrionSDK/2026.2/schema/index.html" target="_blank" rel="noopener" dir="ltr">SolarWinds Information Service schema 2026.2</a></p></div></template>
+<div id="pop" role="tooltip" hidden></div><div id="toast" role="status" hidden></div>
+<script src="data.js"></script><script src="i18n.js"></script><script src="ar.js"></script><script src="help.js"></script><script src="tips.js"></script><script src="swql.js"></script><script src="library.js"></script><script src="full.js"></script><script src="boards.js"></script><script src="query.js"></script><script src="icons.js"></script><script src="props.js"></script><script src="shows.js"></script><script src="sense.js"></script><script src="repair.js"></script><script src="build.js"></script><script src="app.js"></script>
+</body>
+</html>
