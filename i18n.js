@@ -1,6 +1,12 @@
 // Interface language. Arabic is the source text; English comes from EN, applied to the page as it is drawn.
 const I18N = (() => {
 const EN = {
+  "المظهر": "Appearance",
+  "المظهر: تلقائي": "Appearance: automatic",
+  "المظهر: فاتح": "Appearance: light",
+  "المظهر: داكن": "Appearance: dark",
+  "ينتقل بين ثلاثة: تلقائي يتبع جهازك، وفاتح، وداكن. يُحفظ اختيارك في هذا المتصفح.": "Moves between three: automatic, which follows your device, light, and dark. Your choice is kept in this browser.",
+  "داكن لشاشة غرفة العمليات NOC": "Dark for the NOC wall screen",
   "أو من GitHub": "or from GitHub",
   "تحميل الاستديو محلياً": "Download the studio to run locally",
   "يعمل على جهازك بلا إنترنت": "Runs on your computer, offline",
@@ -322,7 +328,7 @@ const EN = {
   "معطّل": "Disabled",
   "لا ترخيص له": "Not licensed",
   "ليس قيد التشغيل": "Not running",
-"النسخة 1.11.0": "Version 1.11.0",
+"النسخة 1.12.0": "Version 1.12.0",
 "27 ديسمبر 2026": "27 December 2026",
 "جدول النتائج": "Results table",
 "يقرأ دون انتظار أقفال قاعدة البيانات": "Reads without waiting for database locks",

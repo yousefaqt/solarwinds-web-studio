@@ -149,3 +149,5 @@
 #pop.ab .zip{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0}:root #pop.ab .zip :is(button,.gb){width:auto;text-decoration:none;border-radius:var(--r);display:flex;gap:9px;align-items:center;min-height:42px;padding:6px 16px;background:var(--gold);color:var(--on);border-color:transparent;font-weight:500}#pop.ab .zip small{font-size:13px;color:var(--mute)}
 #pop.ab .zip a:not(.gb){font-size:13px;text-decoration:underline;text-underline-offset:3px;width:auto}
 :root #pop.ab .zip .gb{border-radius:14px}:root #pop.ab .zip .gb svg{color:inherit}
+:root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
+:root #b-mode{display:grid;place-items:center;padding-inline:12px}
