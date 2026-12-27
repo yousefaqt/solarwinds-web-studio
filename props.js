@@ -27,7 +27,7 @@ function bg(x, t) { const l = level(x, t); if (l) return hex(V(l === 'bad' ? 'se
 // Table columns: what was edited, followed by query columns that have no settings yet.
 function cols(o, names, num = () => false) {
   const had = (Array.isArray(o.cols) ? o.cols : []).filter(c => names.includes(c.f)), gone = o.gone || [];
-  const mk = f => /status$/i.test(f) && num(f) ? { f, fmt: 'status' } : num(f) && /percent|util|load/i.test(f) && (o.warn != null || o.crit != null) ? { f, fmt: 'thr', warn: o.warn, crit: o.crit, rev: o.rev, unit: '%' } : !num(f) && (/icon$/i.test(f) || /LED$/.test(f)) ? { f, fmt: 'icon' } : { f, fmt: 'raw' };
+  const mk = f => /status$/i.test(f) && num(f) ? { f, fmt: 'status' } : num(f) && /percent|util|load/i.test(f) && (o.warn != null || o.crit != null) ? { f, fmt: 'thr', warn: o.warn, crit: o.crit, rev: o.rev, unit: '%' } : { f, fmt: 'raw' };
   return [...had, ...names.filter(n => !had.some(c => c.f === n) && !gone.includes(n)).map(mk)];
 }
 function sort(o, names, q = '') {
@@ -62,6 +62,7 @@ function get(cfg, type) {
     if (T.length) { o.T = T; }
     each(cfg, x => { if (Array.isArray(x.scaleSyncConfig)) o.sync = x.scaleSyncConfig.map(s => s.id).filter(s => /^(value|label|units)$/.test(s)); });
   }
+  if (type === 'risk') { const id = (cfg.tiles?.properties?.nodes || []).find(id => isO(cfg[id])), n = cfg[id], d = n?.properties?.widgetData || {}, a = n && adp(n) || {}; put('lab', d.label); put('min', d.minValue); put('max', d.maxValue); if (d.useStaticLabel) o.fl = true; put('flt', d.staticLabel); put('rd', d.description); if (typeof a.dataFields?.value === 'string') o.value = a.dataFields.value; }
   if (type === 'prop') { const c = cnode(cfg)?.chartOptions; if (c) { put('chart', HC[c.type]); put('legend', c.legendPlacement); put('lfmt', c.legendFormatter?.componentType); const d = c.donutContentConfig; put('dagg', d?.aggregator?.aggregatorType); put('dmet', d?.aggregator?.properties?.activeMetricId); put('dfmt', d?.formatter?.componentType || c.contentFormatter?.componentType); } }
   if (type === 'table') { const t = tnode(cfg); if (t) {
     if (Array.isArray(t.columns)) o.cols = t.columns.map(c => { const p = c.formatter?.properties || {}, d = p.dataFieldIds || {}, L = Object.values(d).filter(x => typeof x === 'string'), k = { f: d.value || d.label || L[0], cid: c.id, label: c.label, fmt: FMT(c.formatter?.componentType || '') }; if (c.width) k.w = c.width; if (c.isActive === false) k.hide = true; if (d.link || d.url) k.lnk = d.link || d.url; if (d.status) k.st = d.status; if (d.icon) k.ic = d.icon; return k; }).filter(c => c.f);
@@ -95,6 +96,8 @@ function set(cfg, w, has, F, mkTile) {
     const N = cfg.tiles?.properties?.nodes; if (N && has('T')) { const keep = []; tiles(w).forEach((t, i) => { let id = t.nid && cfg[t.nid] ? t.nid : null; if (!id && !w.o0 && i === 0 && N.length === 1) id = N[0]; if (!id) { const m = mkTile(t, w.tf?.[i] || []); id = m.id; cfg[id] = m; } else if (t.orig != null && t.swql !== t.orig) each(cfg[id], x => { if (typeof x.swql === 'string') { x.swql = t.swql; if (Array.isArray(x.dataFields)) x.dataFields = clone(w.tf?.[i] || []); } }); setTile(cfg[id], t, w.title); if (o.link && isO(cfg[id].properties)) (cfg[id].properties.configuration ||= {}).interactive = true; keep.push(id); }); N.filter(id => !keep.includes(id)).forEach(id => delete cfg[id]); cfg.tiles.properties.nodes = keep; }
     if (has('sync')) { let b; each(cfg, x => { if (Array.isArray(x.scaleSyncConfig)) b = x; }); const S = (o.sync || []).map(id => ({ id })); if (b) b.scaleSyncConfig = S; else if (S.length) ((cfg.tiles ||= {}).providers ||= {}).kpiScaleSyncBroker = { providerId: 'NOVA_KPI_SCALE_SYNC_BROKER', properties: { scaleSyncConfig: S } }; }
   }
+  if (w.type === 'risk') { const id = (cfg.tiles?.properties?.nodes || []).find(id => isO(cfg[id])), n = cfg[id]; if (n) { const d = ((n.properties ||= {}).widgetData ||= {}); if (has('lab')) d.label = o.lab ?? w.title; if (has('min')) d.minValue = +(o.min ?? 0); if (has('max')) d.maxValue = +(o.max ?? 10); if (has('fl')) d.useStaticLabel = !!o.fl; if (has('flt')) d.staticLabel = o.flt || ''; if (has('rd')) d.description = o.rd || ''; const a = adp(n); if (a && has('value') && o.value) a.dataFields = { ...a.dataFields, value: o.value }; } }
+  if (w.type === 'map' && !w.o0) lost.push('الخريطة المختارة');
   if (w.type === 'prop' && ['chart', 'legend', 'lfmt', 'dagg', 'dmet', 'dfmt'].some(has)) {
     const c = (cnode(cfg) || node(cfg, 'chart')), q = c.chartOptions ||= {}; q.type = CH[o.chart] || 'PieChart'; q.legendPlacement = o.legend || 'Right';
     if (has('lfmt')) q.legendFormatter = { componentType: o.lfmt || '', properties: { ...q.legendFormatter?.properties } };

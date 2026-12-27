@@ -4,7 +4,7 @@ const PR = typeof PROPS !== 'undefined' ? PROPS : require('./props.js');
 const clone = o => JSON.parse(JSON.stringify(o)), isO = o => o && typeof o === 'object';
 const guid = () => (globalThis.crypto?.randomUUID?.() || 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16)));
 const each = (o, f, par, key) => { if (!isO(o)) return; f(o, par, key); for (const k of Object.keys(o)) each(o[k], f, o, k); };
-const KIND = t => /kpi/i.test(t) ? 'kpi' : /prop/i.test(t) ? 'prop' : /table/i.test(t) ? 'table' : /time/i.test(t) ? 'line' : 'other';
+const KIND = t => /kpi/i.test(t) ? 'kpi' : /prop/i.test(t) ? 'prop' : /risk/i.test(t) ? 'risk' : /table/i.test(t) ? 'table' : /time/i.test(t) ? 'line' : /\bmap|map\b|maps?-?widget/i.test(t) ? 'map' : 'other';
 const wk = o => 'width' in o ? 'width' : 'cols' in o ? 'cols' : 'w' in o ? 'w' : null, hk = o => 'height' in o ? 'height' : 'rows' in o ? 'rows' : 'h' in o ? 'h' : null;
 const DT = t => ({ number: 'System.Int32', float: 'System.Double', date: 'System.DateTime', boolean: 'System.Boolean' }[t] || 'System.String');
 
@@ -42,9 +42,9 @@ function kpi() { return { header: { properties: { title: '', subtitle: '', url: 
 const remap = (cfg, map) => each(cfg, o => { for (const k of Object.keys(o)) if (typeof o[k] === 'string' && map[o[k]] && !/^(id|label|title|type|swql)$/.test(k)) o[k] = map[o[k]]; });
 
 function patch(cfg, w, fields) {
-  const old = []; each(cfg, o => { if (Array.isArray(o.dataFields)) o.dataFields.forEach(f => f?.id && !old.some(x => x.id === f.id) && old.push(f)); });
+  if (w.type === 'map') return cfg; const old = []; each(cfg, o => { if (Array.isArray(o.dataFields)) o.dataFields.forEach(f => f?.id && !old.some(x => x.id === f.id) && old.push(f)); });
   const isNum = f => /int|double|single|decimal|float/i.test(f.dataType || ''), map = {};
-  if (w.type === 'kpi' && old.length) { const v = old.find(isNum) || old[0]; map[v.id] = w.o.value; }
+  if (/^(kpi|risk)$/.test(w.type) && old.length) { const v = old.find(isNum) || old[0]; map[v.id] = w.o.value; }
   if (w.type === 'prop' && old.length) { const v = old.find(isNum) || old[1] || old[0], l = old.find(f => f !== v); if (v) map[v.id] = w.o.value; if (l) map[l.id] = w.o.label; }
   each(cfg, o => { for (const k of Object.keys(o)) { if (k === 'swql') o[k] = w.swql; else if (k === 'dataFields' && Array.isArray(o[k])) o[k] = clone(fields); else if (typeof o[k] === 'string' && map[o[k]] && !/^(id|label|title|type)$/.test(k)) o[k] = map[o[k]]; } });
   if (w.type === 'table') each(cfg, o => { if (!Array.isArray(o.columns) || !o.columns[0]?.formatter) return; const c = o.columns, plain = c.find(x => Object.keys(x.formatter?.properties?.dataFieldIds || {}).join() === 'value') || c[0]; o.columns = fields.map((f, i) => { const n = clone(plain); n.id = 'column' + (i + 1); n.label = f.label; const d = n.formatter?.properties?.dataFieldIds; if (d) for (const k in d) d[k] = f.id; return n; }); });

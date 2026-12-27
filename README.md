@@ -20,8 +20,11 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 | الميزة | ما تقدمه لك |
 |---|---|
 | **اللوحات** | عدة لوحات مفتوحة معًا، سحب وتغيير حجم، تراجع وإعادة لكل لوحة، و75 قالبًا جاهزًا |
-| **أنواع الـ Widget** | رقم KPI، ونسبي (حلقي ودائري وأعمدة وأشرطة)، وجدول، وخط زمني |
-| **محرر SWQL** | إكمال تلقائي، وكشف الأخطاء مع اقتراح التصحيح، وتنسيق الاستعلام |
+| **أنواع الـ Widget** | رقم KPI، ونسبي (حلقي ودائري وأعمدة وأشرطة)، وجدول، وخط زمني، ومؤشر المخاطر (Risk Score)، وخريطة (Map) |
+| **الـ Widget المناسب** | يقترح النوع والإعدادات من أعمدة استعلامك، ويكتب خطوات تكراره في محرر SolarWinds |
+| **محرر SWQL** | إكمال تلقائي، وكشف الأخطاء مع اقتراح التصحيح، وتنسيق الاستعلام، ونتيجة تعرض القيم الخام كما هي |
+| **تحويل الوحدات** | من Kbps إلى Tbps ومن KB إلى TB بنقرة، مع `Round` |
+| **الخصائص المخصصة** | أضف خصائص خادمك واحدة أو دفعة واحدة، لتظهر في القائمة والإكمال والمعاينة |
 | **البناء المرئي** | اختر الكيانات والأعمدة بالنقر، ويُكتب الربط والاستعلام تلقائيًا |
 | **المكتبة** | أكثر من 1,000 استعلام جاهز، مع عناصر تُكتب آليًا لكل كيان وخاصية |
 | **الكتالوج** | 2,067 كيانًا و36,172 عمودًا من مخطط SWIS 2026.2 |
@@ -39,6 +42,28 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 مرّر المؤشر على أي عمود أو خيار لترى معناه وفيمَ يُستخدم.
 
 ![بطاقة تشرح عمود LastSync واستخدامه](docs/images/explanations.webp)
+
+### من الاستعلام إلى الـ Widget
+
+تظهر نتيجة الاستعلام خامًا، وتحتها الـ Widget المناسب جاهزًا بإعداداته. قسم «نقله إلى SolarWinds» يسرد الإعدادات بترتيب محرر SolarWinds لتكررها هناك.
+
+![نتيجة خام وتحتها جدول مقترح بأيقونات وحدود](docs/images/suggested-widget.webp)
+
+### تحويل القيم الكبيرة
+
+![أزرار تحويل السرعات من Kbps إلى Tbps](docs/images/convert.webp)
+
+### الخصائص المخصصة
+
+لا يتغير شيء في خادمك. تُحفظ الأسماء في متصفحك وفي ملف المشروع.
+
+![نافذة تعريف الخصائص المخصصة](docs/images/custom-properties.webp)
+
+### مؤشر المخاطر والخريطة
+
+الخريطة في الاستديو رسم توضيحي، لأن SolarWinds تعرض خريطة جاهزة من Intelligent Maps في خادمك.
+
+![مؤشر المخاطر وخريطة على لوحة](docs/images/risk-and-map.webp)
 
 ### البناء المرئي
 
@@ -61,7 +86,8 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 ### قبل أن تبدأ
 
 - الاستديو لا يتصل بخادم SolarWinds. المعاينة على بيانات تجريبية، إلا إذا حمّلت نتائج السكربت الذي يكتبه لك ليعمل على جهازك.
-- تصدير لوحة JSON يحتاج إلى ملف لوحة مصدّر من خادمك، ولا يدخل فيه الخط الزمني.
+- تصدير لوحة JSON يحتاج إلى ملف لوحة مصدّر من خادمك فيه مثال من كل نوع تريده، ولا يدخل فيه الخط الزمني. خطواته في صفحة «الربط بـ SolarWinds».
+- ألوان الحدود في المعاينة للتوضيح. في SolarWinds تتبع الحدود المضبوطة في خادمك.
 - جرّب الاستعلامات واللوحات على خادم اختبار قبل استخدامها في بيئة العمل.
 - لوحاتك محفوظة في متصفحك فقط، فاحتفظ بنسخة من ملف المشروع.
 
@@ -80,8 +106,11 @@ A browser studio for designing SolarWinds dashboards and widgets and writing SWQ
 | Feature | What you get |
 |---|---|
 | **Dashboards** | Several dashboards open at once, drag and resize, undo and redo for each, and 75 ready templates |
-| **Widget types** | KPI, proportional (donut, pie, columns and bars), table and time series |
-| **SWQL editor** | Completion, error checking with suggested corrections, and query formatting |
+| **Widget types** | KPI, proportional (donut, pie, columns and bars), table, time series, Risk Score and Map |
+| **Suggested widget** | Picks the type and settings from the columns of your query, and lists the steps to repeat it in the SolarWinds editor |
+| **SWQL editor** | Completion, error checking with suggested corrections, query formatting, and a result that shows the raw values |
+| **Unit conversion** | From Kbps to Tbps and from KB to TB in one click, with `Round` |
+| **Custom properties** | Add your server’s properties one by one or all at once, and they appear in the list, completion and preview |
 | **Visual builder** | Pick entities and columns by clicking; the join and the query are written for you |
 | **Library** | More than 1,000 ready queries, plus items generated for every entity and property |
 | **Catalog** | 2,067 entities and 36,172 columns from the SWIS 2026.2 schema |
@@ -99,6 +128,28 @@ It reads the position of the caret, even inside quotes. Type the start of a name
 Hover over a column or a choice to see what it means and what it is used for.
 
 ![A card that explains the LastSync column and its use](docs/images/explanations-en.webp)
+
+### From query to widget
+
+The query result shows raw values, with a suggested widget ready below it. “Move it to SolarWinds” lists the settings in the order of the SolarWinds editor, so you can repeat them there.
+
+![A raw result with a suggested table below it, with icons and thresholds](docs/images/suggested-widget-en.webp)
+
+### Convert large values
+
+![Buttons that convert rates from Kbps to Tbps](docs/images/convert-en.webp)
+
+### Custom properties
+
+Nothing changes on your server. The names are saved in your browser and in the project file.
+
+![The custom properties window](docs/images/custom-properties-en.webp)
+
+### Risk Score and Map
+
+The map in the studio is a sketch, because SolarWinds shows a ready map from Intelligent Maps on your server.
+
+![Risk Score and Map on a dashboard](docs/images/risk-and-map-en.webp)
 
 ### Visual builder
 
@@ -121,7 +172,8 @@ Hover over a column or a choice to see what it means and what it is used for.
 ### Before you start
 
 - The studio does not connect to a SolarWinds server. The preview uses sample data unless you load results from the script it writes for you to run yourself.
-- Dashboard JSON export needs a dashboard file exported from your own server, and time series widgets are not included in it.
+- Dashboard JSON export needs a dashboard file exported from your own server with an example of each type you want, and time series widgets are not included in it. The steps are on the “Connect to SolarWinds” page.
+- Threshold colours in the preview are an illustration. In SolarWinds they follow the thresholds set on your server.
 - Try queries and dashboards on a test server before using them in production.
 - Your dashboards are saved only in your browser, so keep a copy of the project file.
 
