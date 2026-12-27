@@ -59,6 +59,8 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 
 ![نتيجة خام وتحتها جدول مقترح بأيقونات وحدود](docs/images/suggested-widget.webp)
 
+![خطوات تكرار الإعدادات في محرر SolarWinds](docs/images/transfer-steps.webp)
+
 ### تحويل القيم الكبيرة
 
 ![أزرار تحويل السرعات من Kbps إلى Tbps](docs/images/convert.webp)
@@ -86,6 +88,12 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 ### خصائص الـ Widget
 
 ![لوحة خصائص الـ Widget بجانب اللوحة](docs/images/properties.webp)
+
+### الربط بـ SolarWinds
+
+خطوات تصدير لوحتك إلى خادمك، والمعاينة ببيانات خادمك عبر سكربت تشغّله أنت.
+
+![صفحة الربط بـ SolarWinds](docs/images/connect.webp)
 
 ### طريقة الاستخدام
 
@@ -153,6 +161,8 @@ The query result shows raw values, with a suggested widget ready below it. “Mo
 
 ![A raw result with a suggested table below it, with icons and thresholds](docs/images/suggested-widget-en.webp)
 
+![Steps to repeat the settings in the SolarWinds editor](docs/images/transfer-steps-en.webp)
+
 ### Convert large values
 
 ![Buttons that convert rates from Kbps to Tbps](docs/images/convert-en.webp)
@@ -180,6 +190,12 @@ The map in the studio is a sketch, because SolarWinds shows a ready map from Int
 ### Widget properties
 
 ![The widget properties panel beside the dashboard](docs/images/properties-en.webp)
+
+### Connect to SolarWinds
+
+The steps to export your dashboard to your server, and to preview with your server’s data through a script you run yourself.
+
+![The Connect to SolarWinds page](docs/images/connect-en.webp)
 
 ### How to use it
 
