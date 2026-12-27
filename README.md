@@ -4,6 +4,8 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 
 **[Open it online · افتحه الآن](https://yousefaqt.github.io/solarwinds-web-studio/)** · **[Download for offline use · حمّله محليًا](https://github.com/yousefaqt/solarwinds-web-studio/releases/latest)** · [العربية](#العربية) · [English](#english)
 
+**Latest version · آخر نسخة:** [1.15.1](https://github.com/yousefaqt/solarwinds-web-studio/releases/tag/v1.15.1) · 27 December 2026
+
 ![A NOC dashboard in the studio with KPI tiles, a status donut and a CPU trend](docs/images/dashboard.webp)
 
 > All values in the screenshots are invented sample data.<br>
@@ -30,6 +32,14 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 | **الكتالوج** | 2,067 كيانًا و36,172 عمودًا من مخطط SWIS 2026.2 |
 | **الشرح** | بطاقة عند مرور المؤشر تشرح الكيان والعمود والدالة والخيار مع مثال |
 | **الاستيراد والتصدير** | مشروع كامل، ولوحة JSON، واستعلامات SWQL، ونتائج CSV |
+| **المظهر واللغة** | فاتح أو داكن أو تلقائي بحسب جهازك، وتبديل بين العربية والإنجليزية بنقرة |
+
+### الجديد منذ 1.12.0
+
+- **1.15.1:** شريط علوي أوضح، وصفحة «الربط بـ SolarWinds» لخطوات الربط فقط، أما الملفات فمن «استيراد» و«تصدير».
+- **1.15.0:** مؤشر المخاطر والخريطة، وقبول الاسم المستعار في `GROUP BY`، وقبول أسماء الألوان مثل `green`.
+- **1.14.0:** الـ Widget المناسب للاستعلام مع خطوات نقله إلى SolarWinds، ونتيجة الاستعلام بقيمها الخام.
+- **1.13.0:** تحويل الوحدات بـ `Round`، والخصائص المخصصة.
 
 ### الإكمال التلقائي
 
@@ -116,6 +126,14 @@ A browser studio for designing SolarWinds dashboards and widgets and writing SWQ
 | **Catalog** | 2,067 entities and 36,172 columns from the SWIS 2026.2 schema |
 | **Explanations** | Hover cards that explain entities, columns, functions and choices, with examples |
 | **Import and export** | Whole project, dashboard JSON, SWQL queries and CSV results |
+| **Appearance and language** | Light, dark or automatic to match your device, and one click between Arabic and English |
+
+### New since 1.12.0
+
+- **1.15.1:** A clearer top bar. The “Connect to SolarWinds” page now holds only the connection steps; files are under “Import” and “Export”.
+- **1.15.0:** Risk Score and Map, column aliases accepted in `GROUP BY`, and colour names such as `green` accepted.
+- **1.14.0:** A suggested widget for each query with the steps to move it to SolarWinds, and query results shown as raw values.
+- **1.13.0:** Unit conversion with `Round`, and custom properties.
 
 ### Completion
 
