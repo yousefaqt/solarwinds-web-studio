@@ -4,7 +4,7 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 
 **[Open it online · افتحه الآن](https://yousefaqt.github.io/solarwinds-web-studio/)** · **[Download for offline use · حمّله محليًا](https://github.com/yousefaqt/solarwinds-web-studio/releases/latest)** · [العربية](#العربية) · [English](#english)
 
-**Latest version · آخر نسخة:** [1.16.0](https://github.com/yousefaqt/solarwinds-web-studio/releases) · 31 December 2026
+**Latest version · آخر نسخة:** [1.17.0](https://github.com/yousefaqt/solarwinds-web-studio/releases) · 31 December 2026
 
 ![A NOC dashboard in the studio with KPI tiles, a status donut and a CPU trend](docs/images/dashboard.webp)
 
@@ -28,7 +28,7 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 | **تحويل الوحدات** | من Kbps إلى Tbps ومن KB إلى TB بنقرة، مع `Round` |
 | **الخصائص المخصصة** | أضف خصائص خادمك واحدة أو دفعة واحدة، لتظهر في القائمة والإكمال والمعاينة |
 | **البناء المرئي** | اختر الكيانات والأعمدة بالنقر، ويُكتب الربط والاستعلام تلقائيًا |
-| **المكتبة** | أكثر من 1,000 استعلام جاهز، مع عناصر تُكتب آليًا لكل كيان وخاصية |
+| **المكتبة** | أكثر من 1,100 استعلام جاهز، مع عناصر تُكتب آليًا لكل كيان وخاصية |
 | **الكتالوج** | 2,067 كيانًا و36,172 عمودًا من مخطط SWIS 2026.2 |
 | **الشرح** | بطاقة عند مرور المؤشر تشرح الكيان والعمود والدالة والخيار مع مثال |
 | **الاستيراد والتصدير** | مشروع كامل، ولوحة JSON، واستعلامات SWQL، ونتائج CSV |
@@ -36,6 +36,7 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 
 ### الجديد منذ 1.12.0
 
+- **1.17.0:** قسم «المجموعات والاعتماديات» في المكتبة، و38 استعلامًا جديدًا للمجموعات والاعتماديات وعُقد NCM.
 - **1.16.0:** ربط المجموعات `Orion.Container` بالعُقد ووسطاء الربط والأقراص والتطبيقات، وربط الاعتماديات، وروابط لكيانات أكثر. الروابط المستنتجة من الأسماء عليها عبارة «تأكد منه».
 - **1.15.1:** شريط علوي أوضح، وصفحة «الربط بـ SolarWinds» لخطوات الربط فقط، أما الملفات فمن «استيراد» و«تصدير».
 - **1.15.0:** مؤشر المخاطر والخريطة، وقبول الاسم المستعار في `GROUP BY`، وقبول أسماء الألوان مثل `green`.
@@ -131,7 +132,7 @@ A browser studio for designing SolarWinds dashboards and widgets and writing SWQ
 | **Unit conversion** | From Kbps to Tbps and from KB to TB in one click, with `Round` |
 | **Custom properties** | Add your server’s properties one by one or all at once, and they appear in the list, completion and preview |
 | **Visual builder** | Pick entities and columns by clicking; the join and the query are written for you |
-| **Library** | More than 1,000 ready queries, plus items generated for every entity and property |
+| **Library** | More than 1,100 ready queries, plus items generated for every entity and property |
 | **Catalog** | 2,067 entities and 36,172 columns from the SWIS 2026.2 schema |
 | **Explanations** | Hover cards that explain entities, columns, functions and choices, with examples |
 | **Import and export** | Whole project, dashboard JSON, SWQL queries and CSV results |
@@ -139,6 +140,7 @@ A browser studio for designing SolarWinds dashboards and widgets and writing SWQ
 
 ### New since 1.12.0
 
+- **1.17.0:** A “Groups and dependencies” section in the library, with 38 new queries for groups, dependencies and NCM nodes.
 - **1.16.0:** Groups (`Orion.Container`) now join to nodes, interfaces, volumes and applications; dependencies join too, and many more entities can be linked. Joins inferred from names are marked “check it”.
 - **1.15.1:** A clearer top bar. The “Connect to SolarWinds” page now holds only the connection steps; files are under “Import” and “Export”.
 - **1.15.0:** Risk Score and Map, column aliases accepted in `GROUP BY`, and colour names such as `green` accepted.
