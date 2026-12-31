@@ -1,6 +1,10 @@
 // Interface language. Arabic is the source text; English comes from EN, applied to the page as it is drawn.
 const I18N = (() => {
 const EN = {
+  "مفتاح الربط مستنتج من الأسماء، فتأكد منه": "The join key is inferred from the names, so check it",
+  "مفتاح مستنتج من الأسماء، تأكد منه": "Key inferred from the names, check it",
+  "وشرط النوع": "and the type condition",
+  "عبر Orion.ContainerMembers": "Through Orion.ContainerMembers",
   "مؤشر المخاطر": "Risk Score",
   "خريطة": "Map",
   "＋ مؤشر المخاطر": "＋ Risk Score",
@@ -434,7 +438,7 @@ const EN = {
   "معطّل": "Disabled",
   "لا ترخيص له": "Not licensed",
   "ليس قيد التشغيل": "Not running",
-"النسخة 1.15.1": "Version 1.15.1",
+"النسخة 1.16.0": "Version 1.16.0",
 "27 ديسمبر 2026": "27 December 2026",
 "جدول النتائج": "Results table",
 "يقرأ دون انتظار أقفال قاعدة البيانات": "Reads without waiting for database locks",

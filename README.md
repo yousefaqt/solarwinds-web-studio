@@ -4,7 +4,7 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 
 **[Open it online · افتحه الآن](https://yousefaqt.github.io/solarwinds-web-studio/)** · **[Download for offline use · حمّله محليًا](https://github.com/yousefaqt/solarwinds-web-studio/releases/latest)** · [العربية](#العربية) · [English](#english)
 
-**Latest version · آخر نسخة:** [1.15.1](https://github.com/yousefaqt/solarwinds-web-studio/releases/tag/v1.15.1) · 27 December 2026
+**Latest version · آخر نسخة:** [1.16.0](https://github.com/yousefaqt/solarwinds-web-studio/releases) · 31 December 2026
 
 ![A NOC dashboard in the studio with KPI tiles, a status donut and a CPU trend](docs/images/dashboard.webp)
 
@@ -36,6 +36,7 @@ An Arabic and English studio for designing SolarWinds dashboards and widgets and
 
 ### الجديد منذ 1.12.0
 
+- **1.16.0:** ربط المجموعات `Orion.Container` بالعُقد ووسطاء الربط والأقراص والتطبيقات، وربط الاعتماديات، وروابط لكيانات أكثر. الروابط المستنتجة من الأسماء عليها عبارة «تأكد منه».
 - **1.15.1:** شريط علوي أوضح، وصفحة «الربط بـ SolarWinds» لخطوات الربط فقط، أما الملفات فمن «استيراد» و«تصدير».
 - **1.15.0:** مؤشر المخاطر والخريطة، وقبول الاسم المستعار في `GROUP BY`، وقبول أسماء الألوان مثل `green`.
 - **1.14.0:** الـ Widget المناسب للاستعلام مع خطوات نقله إلى SolarWinds، ونتيجة الاستعلام بقيمها الخام.
@@ -138,6 +139,7 @@ A browser studio for designing SolarWinds dashboards and widgets and writing SWQ
 
 ### New since 1.12.0
 
+- **1.16.0:** Groups (`Orion.Container`) now join to nodes, interfaces, volumes and applications; dependencies join too, and many more entities can be linked. Joins inferred from names are marked “check it”.
 - **1.15.1:** A clearer top bar. The “Connect to SolarWinds” page now holds only the connection steps; files are under “Import” and “Export”.
 - **1.15.0:** Risk Score and Map, column aliases accepted in `GROUP BY`, and colour names such as `green` accepted.
 - **1.14.0:** A suggested widget for each query with the steps to move it to SolarWinds, and query results shown as raw values.
